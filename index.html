@@ -86,10 +86,15 @@ textarea{position:relative;z-index:1;display:block;width:100%;flex:1;min-height:
 @media(max-height:720px) and (max-width:700px){.bow{display:none}.gift{padding-top:6px}.box label{margin:8px 0 6px}.hero p{font-size:14.5px}}
 .sky{position:relative;width:100%;max-width:1100px;flex:1;min-height:180px;margin-top:2vh}
 .moon{position:absolute;right:10%;top:6%;width:clamp(60px,9vw,96px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe6,#f5e6a8);box-shadow:0 0 60px 10px rgba(255,240,180,.35)}
-.sleigh{position:absolute;left:0;top:10%;display:flex;align-items:flex-end;gap:2px;font-size:clamp(30px,5vw,48px);white-space:nowrap;animation:fly 7s ease-in-out infinite}
-.sleigh .s{filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
-@keyframes fly{0%{transform:translate(-60%,90px) rotate(-6deg)}50%{transform:translate(45vw,-10px) rotate(-3deg)}100%{transform:translate(105vw,40px) rotate(4deg)}}
-.reins{width:clamp(30px,5vw,50px);height:2px;background:var(--gold);margin-bottom:.45em}
+.team{position:absolute;left:0;top:0;width:clamp(250px,50vw,560px);will-change:transform;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.team svg{display:block;width:100%;height:auto;overflow:visible}
+.leg{transform-box:fill-box;transform-origin:50% 0;animation:gal .5s ease-in-out infinite alternate}
+.leg.b{animation-delay:-.25s}
+@keyframes gal{from{transform:rotate(28deg)}to{transform:rotate(-24deg)}}
+.wave{transform-box:fill-box;transform-origin:0 100%;animation:wv .7s ease-in-out infinite alternate}
+@keyframes wv{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}
+.dust{fill:#fff6c9;animation:tw 1.2s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.15}to{opacity:1}}
 .town{position:absolute;left:0;right:0;bottom:0;width:100%;height:58%}
 .thanks{font-weight:800;color:var(--gold);margin-top:14px}
 .fallback{margin:16px auto 0;max-width:520px;background:rgba(0,0,0,.25);border-radius:16px;padding:14px 18px;font-size:15px}
@@ -102,7 +107,30 @@ textarea{position:relative;z-index:1;display:block;width:100%;flex:1;min-height:
   <button class="chip again" id="again" type="button">✏️ Écrire une autre lettre</button>
   <div class="sky" aria-hidden="true">
     <div class="moon"></div>
-    <div class="sleigh"><span class="s">🦌</span><span class="s">🦌</span><span class="s">🦌</span><span class="reins"></span><span class="s">🛷</span><span class="s" style="margin-left:-1.1em;margin-bottom:.35em;font-size:.8em">🎅</span><span class="s" style="font-size:.55em">🧝</span></div>
+    <div class="team" id="team"><svg viewBox="-60 -20 640 190" id="tsvg">
+      <g id="trail"><circle class="dust" cx="-10" cy="120" r="3"/><circle class="dust" cx="-34" cy="104" r="2" style="animation-delay:-.4s"/><circle class="dust" cx="-52" cy="128" r="2.5" style="animation-delay:-.8s"/><circle class="dust" cx="-24" cy="140" r="1.8" style="animation-delay:-.2s"/></g>
+      <path id="trace" fill="none" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round"/>
+      <path id="rein" fill="none" stroke="#7a4a22" stroke-width="1.6" stroke-linecap="round"/>
+      <g id="deer"></g>
+      <g id="sleighG">
+        <path d="M10 148H168Q198 148 197 128Q195 117 184 122" fill="none" stroke="#f2c14e" stroke-width="5" stroke-linecap="round"/>
+        <path d="M44 130V148M134 130V148" stroke="#f2c14e" stroke-width="4"/>
+        <ellipse cx="42" cy="66" rx="24" ry="22" fill="#8a5a2b"/><path d="M30 46Q42 38 54 46" stroke="#5e3b19" stroke-width="3" fill="none"/>
+        <rect x="24" y="36" width="16" height="14" rx="2" fill="#1f8a5b"/><rect x="31" y="36" width="3" height="14" fill="#f2c14e"/>
+        <rect x="46" y="30" width="14" height="16" rx="2" fill="#2f7bd6"/><rect x="52" y="30" width="3" height="16" fill="#fff"/>
+        <g><ellipse cx="78" cy="88" rx="11" ry="13" fill="#1f8a5b"/><circle cx="79" cy="68" r="8" fill="#f6c7a1"/><path d="M70 67 64 62 71 64ZM88 67 94 62 87 64Z" fill="#f6c7a1"/><path d="M70 64Q78 46 96 40Q88 52 89 63Z" fill="#1f8a5b"/><circle cx="97" cy="40" r="3.2" fill="#c8102e"/><circle cx="76" cy="68" r="1.2" fill="#222"/><circle cx="82" cy="68" r="1.2" fill="#222"/><path d="M76 72Q79 74 82 72" stroke="#8a3b2a" fill="none"/>
+          <path class="wave" d="M86 82L98 70" stroke="#1f8a5b" stroke-width="5" stroke-linecap="round"/></g>
+        <g><ellipse cx="100" cy="92" rx="10" ry="12" fill="#c8102e"/><circle cx="100" cy="74" r="7.5" fill="#f6c7a1"/><path d="M92 73 87 69 93 71ZM108 73 113 69 107 71Z" fill="#f6c7a1"/><path d="M92 71Q96 54 112 52Q106 62 108 70Z" fill="#c8102e"/><circle cx="113" cy="52" r="3" fill="#fff"/><circle cx="98" cy="74" r="1.1" fill="#222"/><circle cx="103" cy="74" r="1.1" fill="#222"/></g>
+        <ellipse cx="132" cy="84" rx="21" ry="24" fill="#c8102e"/><rect x="111" y="88" width="42" height="7" fill="#1b1b1b"/><rect x="128" y="87" width="9" height="9" fill="#f2c14e"/>
+        <circle cx="134" cy="52" r="12" fill="#f6c7a1"/><path d="M121 54Q123 76 134 78Q146 76 147 54Q140 60 134 58Q128 60 121 54Z" fill="#fff"/><path d="M128 58Q134 54 140 58" stroke="#fff" stroke-width="4" fill="none"/>
+        <circle cx="130" cy="49" r="1.4" fill="#222"/><circle cx="138" cy="49" r="1.4" fill="#222"/><circle cx="127" cy="53" r="2.4" fill="#f29c9c" opacity=".7"/><circle cx="141" cy="53" r="2.4" fill="#f29c9c" opacity=".7"/>
+        <path d="M121 45Q128 24 150 30L156 40Q146 34 147 44Z" fill="#c8102e"/><rect x="120" y="41" width="28" height="7" rx="3.5" fill="#fff"/><circle cx="157" cy="41" r="4.5" fill="#fff"/>
+        <path d="M148 78Q158 80 160 76" stroke="#c8102e" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="162" cy="76" r="4.5" fill="#1b1b1b"/>
+        <path class="wave" d="M116 74L104 56" stroke="#c8102e" stroke-width="7" stroke-linecap="round" style="animation-duration:.9s"/>
+        <path d="M18 132Q8 96 18 72L38 74Q44 102 72 106H150Q170 102 180 88Q194 92 188 112Q182 132 160 134Z" fill="#c8102e" stroke="#f2c14e" stroke-width="3"/>
+        <path d="M30 120Q60 124 90 120Q120 124 150 120" stroke="#f2c14e" stroke-width="2" fill="none"/>
+      </g>
+    </svg></div>
     <svg class="town" viewBox="0 0 1100 260" preserveAspectRatio="xMidYMax slice">
       <path d="M0 200 Q275 150 550 190 T1100 180 V260 H0Z" fill="#0a2a1f"/>
       <g fill="#123a2c"><rect x="60" y="130" width="90" height="90"/><path d="M50 130 105 85 160 130Z"/><rect x="200" y="110" width="70" height="110"/><path d="M192 112 235 70 278 112Z"/><rect x="330" y="140" width="110" height="80"/><path d="M320 142 385 95 450 142Z"/><rect x="500" y="90" width="40" height="130"/><path d="M495 92 520 30 545 92Z"/><rect x="590" y="135" width="100" height="85"/><path d="M580 137 640 92 700 137Z"/><rect x="750" y="120" width="80" height="100"/><path d="M742 122 790 78 838 122Z"/><rect x="880" y="140" width="120" height="80"/><path d="M870 142 940 96 1010 142Z"/></g>
@@ -170,6 +198,32 @@ $('f').addEventListener('submit',async e=>{
   $('go').disabled=false;$('go').textContent='🦌 Prévenir le Père Noël';
 });
 $('again').onclick=()=>{$('f').reset();show(1)};
+// Attelage : rennes au galop, rênes souples, vol ondulant
+{
+const team=$('team'),sky=team.parentElement,dg=$('deer'),sg=$('sleighG');
+const deer=(i,lead)=>`<g id="d${i}"><g class="leg"><path d="M16 36L12 58M46 36L50 58" stroke="#6b4422" stroke-width="4" stroke-linecap="round"/></g><g class="leg b"><path d="M22 36L20 58M52 36L56 58" stroke="#5a3a1c" stroke-width="4" stroke-linecap="round"/></g><ellipse cx="10" cy="27" rx="5" ry="3" fill="#f4e6d0"/><ellipse cx="32" cy="32" rx="22" ry="11" fill="#9a6233"/><ellipse cx="32" cy="37" rx="15" ry="5" fill="#d9a873"/><path d="M44 30Q52 18 56 8L63 12Q59 24 54 36Z" fill="#9a6233"/><path d="M60 3Q57 -7 51 -11M57 -3L52 -2M64 3Q67 -7 73 -11M66 -3L71 -1" stroke="#6b4422" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="55" cy="5" rx="4" ry="2" fill="#7d4e26" transform="rotate(-25 55 5)"/><ellipse cx="62" cy="9" rx="8" ry="6" fill="#9a6233"/><ellipse cx="69" cy="12" rx="5" ry="4" fill="#b97c48"/><circle cx="73.5" cy="11" r="${lead?3.4:2.4}" fill="${lead?'#ff2a3d':'#2b1a10'}"/><circle cx="63" cy="7" r="1.3" fill="#1b1b1b"/><ellipse cx="52" cy="28" rx="4" ry="7" fill="#c8102e"/><circle cx="54" cy="35" r="2.6" fill="#f2c14e"/></g>`;
+const pos=[[215,96],[288,84],[361,72],[434,60]];
+dg.innerHTML=pos.map((_,i)=>deer(i,i===3)).join('');
+const D=11000;let t0=performance.now();
+const frame=now=>{
+  const t=(now-t0)/1000,W=team.offsetWidth,SW=sky.clientWidth,SH=sky.clientHeight;
+  const cs=pos.map(([x,y],i)=>{const b=Math.sin(t*7.5+i*1.1)*4;$('d'+i).setAttribute('transform',`translate(${x} ${y+b})`);return[x+52,y+b+28,x+62,y+b+12]});
+  const sb=Math.sin(t*7.5-1)*2.5;sg.setAttribute('transform',`translate(0 ${sb})`);
+  let d=`M186 ${110+sb}`,px=186,py=110+sb;
+  for(const c of cs){const sag=7+Math.sin(t*5+c[0])*3;d+=` Q${(px+c[0])/2} ${(py+c[1])/2+sag} ${c[0]} ${c[1]}`;px=c[0];py=c[1]}
+  $('trace').setAttribute('d',d);
+  const L=cs[3];$('rein').setAttribute('d',`M162 ${76+sb} Q${(162+L[2])/2} ${(76+L[3])/2+18+Math.sin(t*4)*6} ${L[2]} ${L[3]}`);
+  if(reduce){team.style.transform=`translate(${(SW-W)/2}px,${SH*.12}px)`;return}
+  const p=((now-t0)%D)/D,x=-W*1.05+p*(SW+W*1.25),k=2*Math.PI;
+  const y=SH*.22+Math.sin(p*k*1.5)*SH*.14+Math.sin(p*k*5)*7;
+  const dy=Math.cos(p*k*1.5)*SH*.14*k*1.5+Math.cos(p*k*5)*7*k*5,dx=SW+W*1.25;
+  const a=Math.max(-16,Math.min(16,Math.atan2(dy,dx)*180/Math.PI))+Math.sin(t*2.2)*3;
+  team.style.transform=`translate(${x}px,${y}px) rotate(${a}deg)`;
+};
+const loopT=now=>{if(!$('p2').hidden)frame(now);requestAnimationFrame(loopT)};
+requestAnimationFrame(loopT);
+}
+
 }
 </script>
 </body></html>
