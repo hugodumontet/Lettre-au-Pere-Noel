@@ -220,7 +220,8 @@ const frame=now=>{
   const a=Math.max(-16,Math.min(16,Math.atan2(dy,dx)*180/Math.PI))+Math.sin(t*2.2)*3;
   team.style.transform=`translate(${x}px,${y}px) rotate(${a}deg)`;
 };
-const loopT=now=>{if(!$('p2').hidden)frame(now);requestAnimationFrame(loopT)};
+let vis=false;
+const loopT=now=>{const v=!$('p2').hidden;if(v&&!vis)t0=now;vis=v;if(v)frame(now);requestAnimationFrame(loopT)};
 requestAnimationFrame(loopT);
 }
 
